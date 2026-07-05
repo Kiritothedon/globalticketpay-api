@@ -4,9 +4,11 @@ Minimal GlobalTicketPay API lookup example.
 
 Usage:
     GTP_API_KEY=gtp_live_xxx python examples/lookup.py 12345678 TX bexar,shavano
+    GTP_API_KEY=gtp_live_xxx python examples/lookup.py 060027360 GA atlanta,fultongastatecourttraffic
+    GTP_API_KEY=gtp_live_xxx python examples/lookup.py 12345678 TX all
 
 Args:
-    1) driver license  2) state (2 letters)  3) comma separated jurisdiction ids, or "all"
+    1) driver license  2) state (2 letters, currently TX or GA)  3) comma separated jurisdiction ids, or "all"
 """
 import os
 import sys
