@@ -1,20 +1,20 @@
 # 🚦 GlobalTicketPay API
 
-> Search and monitor traffic citations across **246 automated court portals in Texas and Georgia** with a single request.
+> Search and monitor traffic citations across **309 automated court portals in Texas and Georgia** with a single request.
 
 <p>
   <a href="https://www.globalticketpay.com/api/v1/status"><img alt="Status" src="https://img.shields.io/badge/status-live%20in%20production-brightgreen"></a>
-  <img alt="Jurisdictions" src="https://img.shields.io/badge/jurisdictions-246%20courts%20(TX%20%2B%20GA)-1f6feb">
-  <img alt="Coverage" src="https://img.shields.io/badge/coverage-~84%25%20major--metro%20TX%20%C2%B7%20Atlanta%20%26%20Fulton%20GA-blueviolet">
+  <img alt="Jurisdictions" src="https://img.shields.io/badge/jurisdictions-309%20courts%20(TX%20%2B%20GA)-1f6feb">
+  <img alt="Coverage" src="https://img.shields.io/badge/coverage-~84%25%20major--metro%20TX%20%C2%B7%2018%20GA%20courts-blueviolet">
   <img alt="Auth" src="https://img.shields.io/badge/auth-API%20key%20(bearer)-orange">
   <img alt="Format" src="https://img.shields.io/badge/format-JSON-yellow">
 </p>
 
-The same engine that powers [**globalticketpay.com**](https://www.globalticketpay.com) — exposed for developers, fleets, and legal-tech integrations. 🔍 Search a driver across **244 Texas courts plus a growing Georgia footprint (Atlanta Municipal Court and Fulton County State Court traffic live now)** in one call, get back normalized citation data (charge, fine, due date, court, status), and run warrant-style sweeps.
+The same engine that powers [**globalticketpay.com**](https://www.globalticketpay.com) — exposed for developers, fleets, and legal-tech integrations. 🔍 Search a driver across **291 Texas courts plus 18 live Georgia courts (Atlanta, Fulton, DeKalb, Savannah, Columbus, Athens, and more)** in one call, get back normalized citation data (charge, fine, due date, court, status), and run warrant-style sweeps.
 
 ### 📚 Read the full documentation → **[globalticketpay.com/developers](https://www.globalticketpay.com/developers)**
 
-> 🔑 **Get an API key:** create an account at [globalticketpay.com/developers](https://www.globalticketpay.com/developers), then generate a key from your dashboard.
+> 🔑 **Get an API key:** access is currently **invite-only**. Create an account at [globalticketpay.com/developers](https://www.globalticketpay.com/developers) and [request access](https://www.globalticketpay.com/contact); once approved you can generate a key from your dashboard.
 
 | | |
 | --- | --- |
@@ -45,14 +45,14 @@ The lookup engine automates the same court portals a driver would search by hand
 
 | State | Courts | Highlights |
 | ----- | ------ | ---------- |
-| **Texas (TX)** | 244 | Bexar County / San Antonio metro (deepest), Harris County / Houston, Tarrant, Travis / Austin, El Paso County, plus municipal & JP courts across the state. ~84% of major-metro TX population by tracked cities. |
-| **Georgia (GA)** | 2 (expanding) | Atlanta Municipal Court and Fulton County State Court (traffic) are **live now**. DeKalb, Cobb, Gwynette, Clayton, Chatham/Savannah, and other metro & statewide courts are on the rollout list. |
+| **Texas (TX)** | 291 | Bexar County / San Antonio metro (deepest), Harris County / Houston, Tarrant, Travis / Austin, El Paso County, plus municipal & JP courts across the state. ~84% of major-metro TX population by tracked cities. |
+| **Georgia (GA)** | 18 (expanding) | **Live now:** Atlanta Municipal, Fulton State Court traffic, DeKalb, Rockdale, Roswell, Dunwoody, Cumming, Locust Grove, Chatham/Savannah, Columbus, Athens-Clarke, Glynn/Brunswick, Spalding/Griffin, Rome, Douglas, Lyons, Hahira, and Bainbridge. Cobb, Gwinnett, Clayton, Augusta, and Macon-Bibb are on the rollout list. |
 
 Because Georgia is new, the engine is honest about it: a request into a court that is not yet automated returns `success: false` with a clear `message` rather than a silent zero. Sweep `"all"` to hit every currently-supported court in both states, or scope to a state with `/jurisdictions?state=GA`.
 
 ## ⚡ Quickstart
 
-Every data endpoint authenticates with an API key sent as a bearer token. Request a key by creating an account at [globalticketpay.com/developers](https://www.globalticketpay.com/developers).
+Every data endpoint authenticates with an API key sent as a bearer token. Access is currently **invite-only** — create an account at [globalticketpay.com/developers](https://www.globalticketpay.com/developers) and request access; keys are enabled per approved account.
 
 ```bash
 curl -X POST https://www.globalticketpay.com/api/v1/lookup \
@@ -178,7 +178,7 @@ Request body:
 | ----- | ---- | -------- | ----------- |
 | `jurisdictions` | `string[]` or `"all"` | yes | Jurisdiction ids to search, or `"all"`. Each id must exist in `/jurisdictions`. |
 | `driver_license` | `string` | yes | 3 to 32 characters, letters, digits, and hyphens. |
-| `state` | `string` | yes | Two letter US state code — currently `TX` (244 courts) or `GA` (Atlanta & Fulton live; expanding). Must match the state of every jurisdiction id in `jurisdictions`. |
+| `state` | `string` | yes | Two letter US state code — currently `TX` (291 courts) or `GA` (18 courts live; expanding). Must match the state of every jurisdiction id in `jurisdictions`. |
 | `first_name` | `string` | no | Improves matching where supported. |
 | `last_name` | `string` | no | Improves matching where supported. |
 | `date_of_birth` | `string` | no | Format YYYY-MM-DD. |
@@ -330,7 +330,7 @@ print(data["data"]["summary"]["total_tickets"], "tickets")
 
 The API is versioned in the path (`/api/v1`). New fields are added without bumping the version, so parse responses leniently and ignore unknown fields. Breaking changes ship under a new version with advance notice. Error `code` values are stable contracts. Build your logic on them.
 
-> **What's new:** Georgia support is live — Atlanta Municipal Court and Fulton County State Court (traffic) join the 244 Texas courts, bringing the engine to **246 automated court portals**. More Georgia courts are rolling out; poll `/jurisdictions?state=GA` to pick them up automatically. Jurisdiction ids are stable, so adding a court never breaks existing requests.
+> **What's new:** Coverage expanded to **309 automated court portals** — 291 Texas courts plus 18 live Georgia courts (Atlanta, Fulton, DeKalb, Chatham/Savannah, Columbus, Athens-Clarke, and more). More Georgia courts are rolling out; poll `/jurisdictions?state=GA` to pick them up automatically. Jurisdiction ids are stable, so adding a court never breaks existing requests.
 
 ## 💬 Support
 
